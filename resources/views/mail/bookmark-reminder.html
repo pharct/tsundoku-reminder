@@ -1,0 +1,24 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>まだ読んでいない記事があります</h1>
+    <p>{{ user.name }} さん、保存したまま未読の記事があります。</p>
+
+    {% call mail.panel() %}
+        <strong>{{ title }}</strong><br>
+        <a href="{{ bookmark.url }}">{{ bookmark.url }}</a><br>
+        保存日: {{ bookmark.created_at|date("%Y年%-m月%-d日", tz="Asia/Tokyo") }}
+        {% if bookmark.note %}<br>メモ: {{ bookmark.note }}{% endif %}
+    {% endcall %}
+
+    {{ mail.button("記事を読む", bookmark.url) }}
+
+    <p>読み終えたら、詳細ページで「既読にする」を押してください。</p>
+{% endblock %}
+
+{% block subcopy %}
+    {% call mail.subcopy() %}
+        詳細ページ: <a href="{{ url }}">{{ url }}</a>
+    {% endcall %}
+{% endblock %}

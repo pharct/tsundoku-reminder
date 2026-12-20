@@ -1,0 +1,44 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+/.cargo/config.local.toml
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vite
+/.vscode
+/.zed
+/bootstrap/ssr
+/node_modules
+/public/build
+/public/hot
+/storage/framework/sessions/
+/target
+Thumbs.db
+
+# 環境ごとの設定・秘密情報
+.env.*
+!.env.example
+
+# エディタ・AIツールのローカル設定
+/.claude/settings.local.json
+*.swp
+*~
+desktop.ini
+
+# ビルド・テストの生成物
+*.tsbuildinfo
+/coverage
+/dist
+/storage/framework/cache/
+/storage/framework/views/
+*.sqlite
+*.sqlite-journal
+
+# ローカルで取ったダンプ・一時ファイル
+*.dump
+*.sql.gz
+/tmp

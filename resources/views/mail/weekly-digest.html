@@ -1,0 +1,28 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>今週の積読ダイジェスト</h1>
+    <p>{{ user.name }} さん、未読の記事が {{ count }} 件あります。</p>
+
+    {% call mail.table() %}
+        <table>
+            <thead>
+                <tr>
+                    <th>記事</th>
+                    <th>保存日</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bookmark in bookmarks %}
+                    <tr>
+                        <td><a href="{{ bookmark.url }}">{{ bookmark.title or bookmark.url }}</a></td>
+                        <td>{{ bookmark.created_at|date("%-m月%-d日", tz="Asia/Tokyo") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endcall %}
+
+    {{ mail.button("一覧を開く", url) }}
+{% endblock %}
